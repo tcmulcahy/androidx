@@ -166,7 +166,7 @@ public actual object Trace {
      * @see endAsyncSection
      */
     @JvmStatic
-    public fun beginAsyncSection(methodName: String, cookie: Int) {
+    public fun beginAsyncSection(methodName: String, cookie: Int = 0) {
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
             TraceApi29Impl.beginAsyncSection(methodName.truncatedTraceSectionLabel(), cookie)
         } else {
@@ -186,7 +186,7 @@ public actual object Trace {
      * @see beginAsyncSection
      */
     @JvmStatic
-    public fun endAsyncSection(methodName: String, cookie: Int) {
+    public fun endAsyncSection(methodName: String, cookie: Int = 0) {
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
             TraceApi29Impl.endAsyncSection(methodName.truncatedTraceSectionLabel(), cookie)
         } else {
@@ -354,7 +354,7 @@ public inline fun <T> trace(lazyLabel: () -> String, block: () -> T): T {
  */
 public suspend inline fun <T> traceAsync(
     methodName: String,
-    cookie: Int,
+    cookie: Int = 0,
     crossinline block: suspend () -> T,
 ): T {
     androidx.tracing.Trace.beginAsyncSection(methodName, cookie)
@@ -378,7 +378,7 @@ public suspend inline fun <T> traceAsync(
  */
 public inline fun <T> traceAsync(
     lazyMethodName: () -> String,
-    lazyCookie: () -> Int,
+    lazyCookie: () -> Int = { 0 },
     block: () -> T,
 ): T {
     var methodName: String? = null

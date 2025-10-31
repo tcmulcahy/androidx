@@ -90,6 +90,18 @@ class TraceTest {
 
     @Test
     @SdkSuppress(minSdkVersion = 29) // SELinux
+    fun beginAndEndSectionAsyncWithDefaultCookie() {
+        startTrace()
+        Trace.beginAsyncSection(methodName = "beginAndEndSectionAsyncDefault")
+        Trace.endAsyncSection(methodName = "beginAndEndSectionAsyncDefault")
+        dumpTrace()
+
+        assertTraceContains("tracing_mark_write:\\ S\\|.*\\|beginAndEndSectionAsyncDefault\\|0")
+        assertTraceContains("tracing_mark_write:\\ F\\|.*\\|beginAndEndSectionAsyncDefault\\|0")
+    }
+
+    @Test
+    @SdkSuppress(minSdkVersion = 29) // SELinux
     fun setCounter() {
         startTrace()
         assertTrue("Checking that tracing is enabled", Trace.isEnabled())

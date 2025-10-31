@@ -97,4 +97,38 @@ class TraceKtTest {
             assertEquals(10, x)
         }
     }
+
+    @Test
+    fun asyncTraceTestWithDefaultCookie() {
+        runBlocking {
+            val x =
+                traceAsync("test") {
+                    delay(1)
+                    10
+                }
+            assertEquals(10, x)
+        }
+    }
+
+    @Test
+    fun asyncTraceLazyTestWithDefaultCookie() {
+        assertFalse(
+            "This test expects to be run without tracing enabled in this process",
+            Trace.isEnabled(),
+        )
+        runBlocking {
+            val x =
+                traceAsync(
+                    lazyMethodName = {
+                        throw IllegalStateException(
+                            "tracing should be disabled, with message not used"
+                        )
+                    },
+                ) {
+                    delay(1)
+                    10
+                }
+            assertEquals(10, x)
+        }
+    }
 }
